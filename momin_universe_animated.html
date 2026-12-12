@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<title>Momin Universe</title>
+<style>
+:root{--bg:#080d1b;--panel:#121d33;--text:#f4f7ff;--muted:#a9b8d0;--cyan:#61d5ff;--violet:#a18cff;--line:#293957}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Arial,sans-serif;overflow-x:hidden}
+.wrap{width:min(1080px,90%);margin:auto}a{color:inherit}
+header{position:sticky;top:0;z-index:10;background:#080d1bed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1px}
+.logo{position:relative;width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#153b59,#30285c);border:1px solid #61d5ff88;box-shadow:0 0 22px #61d5ff30;isolation:isolate}
+.logo strong{font-size:21px;color:#fff;text-shadow:0 0 12px #61d5ff;z-index:2}
+.logo:before,.logo:after{content:"";position:absolute;inset:-5px;border:1px solid #61d5ff99;border-radius:50%;transform:rotate(-30deg) scaleY(.42);animation:spin 5s linear infinite}
+.logo:after{inset:-8px;border-color:#a18cffaa;transform:rotate(55deg) scaleY(.42);animation:spinBack 7s linear infinite}
+.logo .dot{position:absolute;width:6px;height:6px;background:#fff;border-radius:50%;top:-5px;right:3px;box-shadow:0 0 10px var(--cyan)}
+.brand-name{font-size:1.05rem}.brand-name span{color:var(--cyan)}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--muted);font-size:.92rem}nav a:hover{color:var(--cyan)}
+.hero{min-height:620px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 40%,#164568 0,transparent 38%),radial-gradient(ellipse at 15% 85%,#292052 0,transparent 35%),linear-gradient(130deg,#101a31,#080d1b 70%)}
+.hero:before,.hero:after{content:"";position:absolute;width:440px;height:440px;right:5%;top:12%;border:1px solid #61d5ff28;border-radius:50%;animation:spin 28s linear infinite}
+.hero:after{width:570px;height:570px;right:0;top:0;border-color:#a18cff25;animation:spinBack 38s linear infinite}
+.hero-content{position:relative;z-index:2;padding:85px 0;animation:rise .9s ease both}
+.tag{font-size:.78rem;font-weight:800;letter-spacing:2px;color:var(--cyan);text-transform:uppercase}
+h1{font-size:clamp(3rem,8vw,6rem);line-height:1.03;letter-spacing:-3px;margin:18px 0}
+.gradient{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--cyan));background-size:200%;color:transparent;background-clip:text;animation:shine 5s linear infinite}
+.hero p,.intro,.muted{color:var(--muted)}.hero p{max-width:670px;font-size:1.1rem}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;padding:12px 20px;border-radius:10px;background:linear-gradient(100deg,var(--cyan),var(--violet));color:#07101f;text-decoration:none;font-weight:800;transition:.25s}.btn:hover{transform:translateY(-4px);box-shadow:0 12px 30px #61d5ff40}.btn.alt{background:transparent;border:1px solid #52627f;color:var(--text)}
+section{padding:72px 0;border-bottom:1px solid #1d2a42}h2{font-size:clamp(2rem,4vw,2.7rem);margin:6px 0 18px}.intro{max-width:800px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:18px;margin-top:26px}
+.card{background:linear-gradient(145deg,#16233c,#0f192c);border:1px solid var(--line);border-radius:16px;padding:23px;transition:.3s}.card:hover{transform:translateY(-7px);border-color:#61d5ff88;box-shadow:0 14px 35px #0005}.card p{color:var(--muted);margin:0}.card h3{margin:7px 0}
+.icon{font-size:1.6rem}.timeline{display:grid;gap:14px;margin-top:25px}.item{background:var(--panel);padding:20px 22px;border-left:3px solid var(--cyan);border-radius:0 12px 12px 0}.item small{color:var(--cyan);font-weight:bold;letter-spacing:1px}.item h3{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.chip{padding:7px 13px;border:1px solid var(--line);background:var(--panel);border-radius:30px;color:#dceaff}
+footer{text-align:center;padding:30px;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(22px);transition:.7s}.reveal.show{opacity:1;transform:none}
+@keyframes spin{to{transform:rotate(330deg)}}@keyframes spinBack{to{transform:rotate(-305deg)}}@keyframes shine{to{background-position:200%}}@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+@media(max-width:680px){.nav{padding:12px 0;align-items:flex-start;flex-direction:column}nav{gap:13px}.hero{min-height:570px}.hero:before{right:-45%}.hero:after{right:-60%}h1{letter-spacing:-2px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand"><div class="logo" aria-label="Animated M logo"><strong>M</strong><i class="dot"></i></div><div class="brand-name">MOMIN <span>UNIVERSE</span></div></div>
+  <nav><a href="#about">About</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#interests">Interests</a></nav>
+</div></header>
+<main>
+<div class="hero"><div class="wrap hero-content">
+  <div class="tag">Welcome to my digital universe</div>
+  <h1>Hey, I'm<br><span class="gradient">Momin Hosen.</span></h1>
+  <p>Technology enthusiast. Networking learner. Gamer. Curious mind.<br>This is my personal space to share my journey, ideas, projects and the things I love.</p>
+  <div class="actions"><a class="btn" href="#about">Explore my world ↓</a><a class="btn alt" href="#interests">Discover my interests</a></div>
+</div></div>
+<section id="about"><div class="wrap reveal"><div class="tag">01 / About me</div><h2>A little about <span class="gradient">Momin</span></h2><p class="intro">I studied Computer Science & Technology at Dhaka Polytechnic Institute. I enjoy exploring technology, solving practical problems and connecting with people. Momin Universe is more than a portfolio—it's a place for my professional journey, personal interests and future experiments.</p></div></section>
+<section id="journey"><div class="wrap reveal"><div class="tag">02 / My journey</div><h2>Learning through <span class="gradient">experience</span></h2><div class="timeline">
+<div class="item"><small>EDUCATION</small><h3>Diploma in Engineering — CSE</h3><p class="muted">Dhaka Polytechnic Institute · Computer Science & Technology</p></div>
+<div class="item"><small>IT & NETWORKING TRAINING</small><h3>Professional IT & Networking Internship</h3><p class="muted">BdCalling · 3 months. Training covering CompTIA A+, CCNA and MTCNA modules, plus practical exposure to network configuration, troubleshooting and IT support.</p></div>
+<div class="item"><small>CUSTOMER RELATIONS</small><h3>Customer Relation Executive — TBN24</h3><p class="muted">International Call Center · 6 months — Present, as stated in my CV. IPTV customer support, payment processing, performance reports and subscription promotion.</p></div>
+<div class="item"><small>DATA ENTRY</small><h3>Data Entry Operator — Golden Harvest Info</h3><p class="muted">Mohakhali · 1 year+. Accurate data entry and verification.</p></div>
+<div class="item"><small>OPERATIONS</small><h3>My Outsourcing Ltd</h3><p class="muted">Banani, Dhaka · 1 year+. Administrative support, workflow coordination and operational reporting.</p></div>
+</div></div></section>
+<section id="skills"><div class="wrap reveal"><div class="tag">03 / Skills</div><h2>Things I have <span class="gradient">worked with</span></h2><p class="intro">Skills listed in my CV and training experience.</p><div class="chips">
+<span class="chip">Computer Hardware</span><span class="chip">Software Installation</span><span class="chip">Troubleshooting</span><span class="chip">TCP/IP</span><span class="chip">Subnetting</span><span class="chip">LAN / WAN</span><span class="chip">MikroTik RouterOS</span><span class="chip">Cisco Routing & Switching</span><span class="chip">IT Support</span><span class="chip">Microsoft Office</span><span class="chip">Data Entry</span><span class="chip">Customer Service</span><span class="chip">Communication</span><span class="chip">Teamwork</span>
+</div></div></section>
+<section id="interests"><div class="wrap reveal"><div class="tag">04 / Beyond work</div><h2>More than a <span class="gradient">job title</span></h2><div class="grid">
+<div class="card"><div class="icon">🌐</div><h3>Networking & IT</h3><p>Practising networking concepts, exploring IT support and learning how technology works.</p></div>
+<div class="card"><div class="icon">🎮</div><h3>Gaming</h3><p>I enjoy playing games and discovering new experiences. Favourite games and clips can be added here.</p></div>
+<div class="card"><div class="icon">💡</div><h3>New ideas</h3><p>A place for experiments, personal projects, useful discoveries and things I learn along the way.</p></div>
+<div class="card"><div class="icon">🤝</div><h3>Communication</h3><p>I value connecting with people, helping customers and learning through teamwork.</p></div>
+</div></div></section>
+</main>
+<footer>© 2026 Momin Universe · Keep learning. Keep exploring.</footer>
+<script>
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body></html>
